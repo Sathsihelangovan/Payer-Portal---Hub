@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare Payer Portal Hub - Quick Access to US Payer Portals</title>
+    <meta name="description" content="Centralized access to US healthcare payer portals organized by state. Quick, one-click access to insurance provider portals without bookmarking.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="background-gradient"></div>
+    
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h1 class="logo-text">Payer Portal Hub</h1>
+                </div>
+                <button class="btn btn-primary" id="addPortalBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Add Portal
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="hero-section">
+                <h2 class="hero-title">Access Your Healthcare Payer Portals</h2>
+                <p class="hero-subtitle">Quick, one-click access to insurance provider portals across all US states</p>
+            </div>
+
+            <div class="controls-section">
+                <div class="search-wrapper">
+                    <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/>
+                        <path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search payers or states...">
+                </div>
+
+                <div class="filter-section">
+                    <label for="stateFilter" class="filter-label">Filter by State:</label>
+                    <select id="stateFilter" class="state-select">
+                        <option value="all">All States</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="portalContainer" class="portal-container">
+                <!-- Portals will be dynamically inserted here -->
+            </div>
+
+            <div id="noResults" class="no-results" style="display: none;">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                    <path d="M8 15C8 15 9.5 17 12 17C14.5 17 16 15 16 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M9 9H9.01M15 9H15.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <h3>No portals found</h3>
+                <p>Try adjusting your search or filter criteria</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Add Portal Modal -->
+    <div id="addPortalModal" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Add New Payer Portal</h3>
+                <button class="modal-close" id="closeModalBtn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+            <form id="addPortalForm" class="modal-form">
+                <div class="form-group">
+                    <label for="payerName" class="form-label">Payer Name *</label>
+                    <input type="text" id="payerName" class="form-input" placeholder="e.g., Blue Cross Blue Shield" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="portalUrl" class="form-label">Portal URL *</label>
+                    <input type="url" id="portalUrl" class="form-input" placeholder="https://example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="portalState" class="form-label">State *</label>
+                    <select id="portalState" class="form-input" required>
+                        <option value="">Select a state</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="portalDescription" class="form-label">Description (Optional)</label>
+                    <textarea id="portalDescription" class="form-input" rows="3" placeholder="Brief description of the portal..."></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Portal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">Healthcare Payer Portal Hub - Streamline your workflow</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
